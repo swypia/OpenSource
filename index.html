@@ -2,18 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>OpenSource</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Discover and explore open-source projects.">
+  <title>OpenSource</title>
 
   <style>
     :root {
+      color-scheme: light;
       --background: #ffffff;
       --text: #202020;
       --muted: #777777;
       --border: #e5e5e5;
       --link: #555555;
+      --input-background: #ffffff;
+      --command-background: #fafafa;
+      --focus: #777777;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121212;
+      --text: #e5e5e5;
+      --muted: #999999;
+      --border: #303030;
+      --link: #cccccc;
+      --input-background: #181818;
+      --command-background: #1c1c1c;
+      --focus: #aaaaaa;
     }
 
     * {
@@ -27,6 +42,7 @@
       font-family: Arial, Helvetica, sans-serif;
       font-size: 15px;
       line-height: 1.7;
+      transition: background-color 160ms ease, color 160ms ease;
     }
 
     a {
@@ -54,9 +70,32 @@
       letter-spacing: -0.5px;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
     .header-link {
       color: var(--muted);
       font-size: 13px;
+    }
+
+    #theme-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+    }
+
+    #theme-toggle:hover {
+      background: var(--command-background);
     }
 
     main {
@@ -72,8 +111,12 @@
       margin: 0 0 12px;
     }
 
-    .intro {
+    .intro,
+    .detail-description {
       color: var(--muted);
+    }
+
+    .intro {
       margin-bottom: 35px;
     }
 
@@ -84,13 +127,13 @@
       border-radius: 5px;
       outline: none;
       font-size: 15px;
-      background: white;
+      background: var(--input-background);
       color: var(--text);
       margin-bottom: 35px;
     }
 
     .search:focus {
-      border-color: #888888;
+      border-color: var(--focus);
     }
 
     .section-title {
@@ -124,8 +167,9 @@
     }
 
     .arrow {
-      color: #999999;
+      color: var(--muted);
       font-size: 18px;
+      flex-shrink: 0;
     }
 
     .empty {
@@ -142,7 +186,6 @@
     }
 
     .detail-description {
-      color: var(--muted);
       margin-bottom: 35px;
     }
 
@@ -175,7 +218,7 @@
       padding: 12px;
       border: 1px solid var(--border);
       border-radius: 5px;
-      background: #fafafa;
+      background: var(--command-background);
     }
 
     .command code {
@@ -191,6 +234,7 @@
       cursor: pointer;
       font-size: 13px;
       text-decoration: underline;
+      flex-shrink: 0;
     }
 
     .notice {
@@ -206,6 +250,17 @@
       padding: 22px 24px;
       color: var(--muted);
       font-size: 12px;
+    }
+
+    footer .byline {
+      color: var(--muted);
+      font-size: 12px;
+      margin-left: 5px;
+    }
+
+    footer .byline a {
+      color: var(--text);
+      font-style: italic;
     }
 
     [hidden] {
@@ -225,60 +280,40 @@
         gap: 10px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      body {
+        transition: none;
+      }
+    }
   </style>
 </head>
 
 <body>
-
   <header>
     <a class="logo" href="#/">OpenSource</a>
 
-    <a
-      class="header-link"
-      href="https://github.com/swypia/opensource"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      GitHub ↗
-    </a>
+    <div class="header-actions">
+      <button id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
+      <a class="header-link" href="https://github.com/swypia/opensource" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
   </header>
 
   <main>
-
-    <!-- Homepage -->
-
     <section id="home">
       <h1>Discover open source.</h1>
+      <p class="intro">A simple directory of useful open-source projects. Find something interesting and explore it.</p>
 
-      <p class="intro">
-        A simple directory of useful open-source projects.
-        Find something interesting and explore it.
-      </p>
-
-      <input
-        id="search"
-        class="search"
-        type="search"
-        placeholder="Search here..."
-        aria-label="Search projects"
-      >
+      <input id="search" class="search" type="search" placeholder="Search here..." aria-label="Search projects">
 
       <p class="section-title">Projects</p>
-
       <div id="project-list" class="project-list"></div>
-
-      <p id="empty" class="empty">
-        No projects found.
-      </p>
+      <p id="empty" class="empty">No projects found.</p>
     </section>
-
-    <!-- Project details -->
 
     <section id="details" hidden>
       <a class="back" href="#/">← All projects</a>
-
       <h1 id="detail-name"></h1>
-
       <p id="detail-description" class="detail-description"></p>
 
       <div class="detail-section">
@@ -287,131 +322,188 @@
       </div>
 
       <div class="detail-section">
-        <h2>Repository</h2>
-        <p>
-          <a
-            id="detail-repository"
-            class="repo-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View original repository ↗
-          </a>
-        </p>
+        <h2>Original repository</h2>
+        <p><a id="detail-repository" class="repo-link" target="_blank" rel="noopener noreferrer">View repository ↗</a></p>
       </div>
 
       <div class="detail-section">
         <h2>Clone this project</h2>
-
         <div class="command">
           <code id="detail-command"></code>
-          <button id="copy" class="copy">Copy</button>
+          <button id="copy" class="copy" type="button">Copy</button>
         </div>
-
-        <p class="notice">
-          Requires Git to be installed on your device.
-        </p>
+        <p class="notice">Requires Git to be installed on your device.</p>
       </div>
 
       <div class="detail-section">
         <h2>License</h2>
         <p id="detail-license"></p>
+        <p class="notice">Check the original repository for current license details and any exceptions.</p>
       </div>
     </section>
 
     <section id="not-found" hidden>
       <h1>Project not found.</h1>
-      <p class="intro">This project may have been removed.</p>
+      <p class="intro">This project may have been removed or the link may be incorrect.</p>
       <a class="back" href="#/">← Return home</a>
     </section>
-
   </main>
-  
-<footer>
-  OpenSource <span class="byline">by <a href="https://github.com/swypia">swypia</a></span>
-</footer>
 
-<style>
-  footer .byline {
-    color: #999;
-    font-size: 12px;
-    margin-left: 5px;
-  }
-
-  footer .byline a {
-    color: #555;
-    font-style: italic;
-    text-decoration: none;
-  }
-
-  footer .byline a:hover {
-    text-decoration: underline;
-  }
-</style>
-  
+  <footer>
+    OpenSource <span class="byline">by <a href="https://github.com/swypia" target="_blank" rel="noopener noreferrer">swypia</a></span>
+  </footer>
 
   <script>
-    // Add your projects here.
-    // Each project needs a unique id.
+    // Add projects here. Copy one entry, edit its fields, and keep a comma
+    // between entries. Each project needs a unique, URL-friendly id.
 
     const projects = [
       {
         id: "termux",
         name: "Termux",
         description: "A terminal emulator and Linux environment for Android.",
-        about: "Termux provides a command-line environment on Android. It lets users run Linux tools and work with programming languages directly on their devices.",
+        about: "Termux provides a command-line environment on Android. It lets users run Linux tools and work with programming languages on their devices.",
         repository: "https://github.com/termux/termux-app",
         license: "GPL-3.0"
       },
-
       {
         id: "godot",
         name: "Godot Engine",
         description: "A free and open-source engine for making games.",
-        about: "Godot is a game engine for creating 2D and 3D games. It includes tools for designing scenes, writing game logic, and building games for different platforms.",
+        about: "Godot is a game engine for creating 2D and 3D games. It includes tools for designing scenes, writing game logic, and exporting games to different platforms.",
         repository: "https://github.com/godotengine/godot",
         license: "MIT"
       },
-
       {
         id: "neovim",
         name: "Neovim",
         description: "An extensible text editor for developers.",
-        about: "Neovim is a modernized version of Vim. It supports extensive customization and provides tools for editing code and working with text.",
+        about: "Neovim is a modernized version of Vim, designed to be extensible and customizable for editing text and code.",
         repository: "https://github.com/neovim/neovim",
         license: "Apache-2.0"
+      },
+      {
+        id: "blender",
+        name: "Blender",
+        description: "A 3D creation suite for modeling, animation, and rendering.",
+        about: "Blender is a free and open-source 3D creation suite used for modeling, sculpting, animation, rendering, and visual effects.",
+        repository: "https://github.com/blender/blender",
+        license: "GPL-3.0-or-later"
+      },
+      {
+        id: "krita",
+        name: "Krita",
+        description: "A digital painting application for artists.",
+        about: "Krita is a free, open-source painting program designed for illustration, concept art, comics, and texture painting.",
+        repository: "https://github.com/KDE/krita",
+        license: "GPL-3.0-or-later"
+      },
+      {
+        id: "firefox",
+        name: "Firefox",
+        description: "An open-source web browser built by Mozilla.",
+        about: "Firefox is a web browser developed by Mozilla. Its source code is available publicly, with the core code primarily licensed under the Mozilla Public License.",
+        repository: "https://github.com/mozilla-firefox/firefox",
+        license: "MPL-2.0 (check repository for component licenses)"
+      },
+      {
+        id: "gimp",
+        name: "GIMP",
+        description: "An image editor for photo editing and graphic design.",
+        about: "GIMP is a free, open-source image editor for photo retouching, image composition, and creating graphics.",
+        repository: "https://gitlab.gnome.org/GNOME/gimp",
+        license: "GPL-3.0-or-later"
+      },
+      {
+        id: "obs-studio",
+        name: "OBS Studio",
+        description: "Software for live streaming and screen recording.",
+        about: "OBS Studio is free, open-source software for video recording and live streaming, with tools for scenes, sources, and audio mixing.",
+        repository: "https://github.com/obsproject/obs-studio",
+        license: "GPL-2.0-or-later"
+      },
+      {
+        id: "vlc",
+        name: "VLC",
+        description: "A media player that plays many audio and video formats.",
+        about: "VLC media player is a free, open-source multimedia player developed by the VideoLAN project.",
+        repository: "https://code.videolan.org/videolan/vlc",
+        license: "GPL-2.0-or-later"
+      },
+      {
+        id: "linux",
+        name: "Linux kernel",
+        description: "The open-source kernel used by many operating systems.",
+        about: "The Linux kernel is the core component of many operating systems. Its source code is developed in the open by a global community.",
+        repository: "https://github.com/torvalds/linux",
+        license: "GPL-2.0-only"
+      },
+      {
+        id: "git",
+        name: "Git",
+        description: "A distributed version control system.",
+        about: "Git helps developers track changes in files and coordinate work on software projects.",
+        repository: "https://github.com/git/git",
+        license: "GPL-2.0-only"
+      },
+      {
+        id: "audacity",
+        name: "Audacity",
+        description: "An audio editor and recorder.",
+        about: "Audacity is a free, open-source application for recording and editing audio.",
+        repository: "https://github.com/audacity/audacity",
+        license: "GPL-3.0-or-later"
+      },
+      {
+        id: "inkscape",
+        name: "Inkscape",
+        description: "A vector graphics editor for illustrations and design.",
+        about: "Inkscape is a free, open-source vector graphics editor used to create illustrations, icons, diagrams, and other scalable artwork.",
+        repository: "https://gitlab.com/inkscape/inkscape",
+        license: "GPL-2.0-or-later"
+      },
+      {
+        id: "f-droid",
+        name: "F-Droid",
+        description: "A catalog and installer for free and open-source Android apps.",
+        about: "F-Droid helps users discover and install free and open-source Android applications. Its client and repository infrastructure are developed openly.",
+        repository: "https://gitlab.com/fdroid/fdroidclient",
+        license: "GPL-3.0-or-later"
+      },
+      {
+        id: "libreoffice",
+        name: "LibreOffice",
+        description: "A free office suite for documents, spreadsheets, and presentations.",
+        about: "LibreOffice is a free and open-source office productivity suite maintained by The Document Foundation and its community.",
+        repository: "https://github.com/LibreOffice/core",
+        license: "MPL-2.0 / LGPL-3.0-or-later (components vary)"
       }
     ];
 
     const home = document.getElementById("home");
     const details = document.getElementById("details");
     const notFound = document.getElementById("not-found");
-
     const list = document.getElementById("project-list");
     const search = document.getElementById("search");
     const empty = document.getElementById("empty");
 
-    // Create a project list on the homepage.
-
     function renderProjects() {
       const query = search.value.toLowerCase().trim();
 
-      const filtered = projects.filter(project => {
-        return (
-          project.name.toLowerCase().includes(query) ||
-          project.description.toLowerCase().includes(query)
-        );
-      });
+      const filtered = projects.filter(project =>
+        `${project.name} ${project.description} ${project.about}`
+          .toLowerCase()
+          .includes(query)
+      );
 
       list.replaceChildren();
 
       filtered.forEach(project => {
         const link = document.createElement("a");
         link.className = "project";
-        link.href = "#/project/" + project.id;
+        link.href = "#/project/" + encodeURIComponent(project.id);
 
         const info = document.createElement("div");
-
         const name = document.createElement("div");
         name.className = "project-name";
         name.textContent = project.name;
@@ -423,6 +515,7 @@
         const arrow = document.createElement("span");
         arrow.className = "arrow";
         arrow.textContent = "→";
+        arrow.setAttribute("aria-hidden", "true");
 
         info.append(name, description);
         link.append(info, arrow);
@@ -432,13 +525,9 @@
       empty.style.display = filtered.length ? "none" : "block";
     }
 
-    // Display a project's individual page.
-
     function showProject(project) {
       document.getElementById("detail-name").textContent = project.name;
-      document.getElementById("detail-description").textContent =
-        project.description;
-
+      document.getElementById("detail-description").textContent = project.description;
       document.getElementById("detail-about").textContent = project.about;
 
       const repository = document.getElementById("detail-repository");
@@ -447,17 +536,13 @@
       document.getElementById("detail-command").textContent =
         "git clone " + project.repository;
 
-      document.getElementById("detail-license").textContent =
-        project.license;
+      document.getElementById("detail-license").textContent = project.license;
 
       home.hidden = true;
       details.hidden = false;
       notFound.hidden = true;
-
       window.scrollTo(0, 0);
     }
-
-    // Read the current URL and decide which page to show.
 
     function route() {
       const path = window.location.hash;
@@ -467,8 +552,7 @@
       notFound.hidden = true;
 
       if (path.startsWith("#/project/")) {
-        const id = path.slice("#/project/".length);
-
+        const id = decodeURIComponent(path.slice("#/project/".length));
         const project = projects.find(item => item.id === id);
 
         if (project) {
@@ -476,7 +560,6 @@
         } else {
           notFound.hidden = false;
         }
-
         return;
       }
 
@@ -484,11 +567,8 @@
       renderProjects();
     }
 
-    // Search projects as the visitor types.
-
     search.addEventListener("input", renderProjects);
-
-    // Copy the Git command.
+    window.addEventListener("hashchange", route);
 
     document.getElementById("copy").addEventListener("click", async () => {
       const command = document.getElementById("detail-command").textContent;
@@ -497,21 +577,49 @@
       try {
         await navigator.clipboard.writeText(command);
         button.textContent = "Copied";
-
-        setTimeout(() => {
-          button.textContent = "Copy";
-        }, 1500);
+        setTimeout(() => button.textContent = "Copy", 1500);
       } catch {
         button.textContent = "Copy manually";
       }
     });
 
-    // Handle page navigation.
+    // Theme button: remembers the visitor's choice in this browser.
 
-    window.addEventListener("hashchange", route);
+    const themeButton = document.getElementById("theme-toggle");
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeButton.textContent = theme === "dark" ? "☼" : "☾";
+      themeButton.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      );
+      themeButton.title =
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+
+      try {
+        localStorage.setItem("opensource-theme", theme);
+      } catch {
+        // Theme still works if browser storage is unavailable.
+      }
+    }
+
+    let savedTheme = "light";
+
+    try {
+      savedTheme = localStorage.getItem("opensource-theme") || "light";
+    } catch {
+      // Use light theme if browser storage is unavailable.
+    }
+
+    setTheme(savedTheme);
+
+    themeButton.addEventListener("click", () => {
+      const currentTheme = document.documentElement.dataset.theme;
+      setTheme(currentTheme === "dark" ? "light" : "dark");
+    });
 
     route();
   </script>
-
 </body>
-  </html>
+</html>
