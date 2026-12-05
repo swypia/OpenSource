@@ -5,7 +5,7 @@ OpenSource is a platform for discovering open-source software from around the wo
 
 Find useful tools, applications, games, and developer resources. Explore projects, learn about their features, and access their original GitHub repositories.
 
-Features
+## Features
 
 - Discover open-source projects.
 - Search by name, description, or category.
@@ -13,13 +13,13 @@ Features
 - Copy Git commands to clone repositories.
 - Access original project repositories directly.
 
-Our Goal
+## Our Goal
 
 Make open-source software easier to discover and explore.
 
 Whether you're a developer, student, or simply curious about open-source software, OpenSource helps you find projects worth exploring.
 
-Built With
+## Built With
 
 - HTML
 - CSS
@@ -27,21 +27,24 @@ Built With
 - GitHub API
 - GitHub Pages
 
-Getting Started
+## Getting Started
 
 Clone the repository:
 
-git clone https://github.com/YOUR-USERNAME/opensource.git
+```bash
+git clone https://github.com/swypia/opensource.git
+```
 
 Navigate to the project directory:
 
+```bash
 cd opensource
+```
 
-Open "index.html" in your browser.
+Open `index.html` in your browser.
 
-Replace "YOUR-USERNAME" with your GitHub username.
 
-Contributing
+## Contributing
 
 Contributions are welcome.
 
@@ -54,7 +57,7 @@ You can help by:
 
 When recommending a project, include its original repository and license information.
 
-Project Information
+## Project Information
 
 OpenSource is an independent project for discovering open-source software.
 
@@ -62,10 +65,12 @@ All listed projects belong to their respective developers and maintainers. OpenS
 
 Please refer to each project's original repository for its license, documentation, and installation instructions.
 
-Support
+## Support
 
 If you find OpenSource useful, consider giving the repository a star.
 
 Every contribution helps make open-source software easier to discover.
 
 ---
+
+**OpenSource**
