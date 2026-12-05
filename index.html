@@ -54,6 +54,11 @@
       text-decoration: underline;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
     header {
       max-width: 760px;
       margin: auto;
@@ -308,7 +313,7 @@
 
       <p class="section-title">Projects</p>
       <div id="project-list" class="project-list"></div>
-      <p id="empty" class="empty">No projects found.</p>
+      <p id="empty" class="empty" role="status" aria-live="polite" hidden>No projects found.</p>
     </section>
 
     <section id="details" hidden>
@@ -333,6 +338,7 @@
           <button id="copy" class="copy" type="button">Copy</button>
         </div>
         <p class="notice">Requires Git to be installed on your device.</p>
+        <p id="copy-status" class="notice" role="status" aria-live="polite" hidden></p>
       </div>
 
       <div class="detail-section">
@@ -356,7 +362,6 @@
   <script>
     // Add projects here. Copy one entry, edit its fields, and keep a comma
     // between entries. Each project needs a unique, URL-friendly id.
-
     const projects = [
       {
         id: "termux",
@@ -477,87 +482,87 @@
         about: "LibreOffice is a free and open-source office productivity suite maintained by The Document Foundation and its community.",
         repository: "https://github.com/LibreOffice/core",
         license: "MPL-2.0 / LGPL-3.0-or-later (components vary)"
-    }
-    {
-  id: "thunderbird",
-  name: "Thunderbird",
-  description: "Email, calendar, and contacts.",
-  about: "Thunderbird is a free, open-source application for managing email, calendars, contacts, and more.",
-  repository: "https://github.com/thunderbird/thunderbird",
-  license: "MPL-2.0"
-    },
-    {
-  id: "handbrake",
-  name: "HandBrake",
-  description: "Convert video files between formats.",
-  about: "HandBrake is an open-source video transcoder that helps convert video files into different formats.",
-  repository: "https://github.com/HandBrake/HandBrake",
-  license: "GPL-2.0"
-    },
-    {
-  id: "keepassxc",
-  name: "KeePassXC",
-  description: "Store passwords in an encrypted vault.",
-  about: "KeePassXC is a password manager that stores your passwords in an encrypted database.",
-  repository: "https://github.com/keepassxreboot/keepassxc",
-  license: "GPL-2.0"
-    },
-    {
-  id: "syncthing",
-  name: "Syncthing",
-  description: "Sync files between your own devices.",
-  about: "Syncthing synchronizes files between devices without relying on a central cloud service.",
-  repository: "https://github.com/syncthing/syncthing",
-  license: "MPL-2.0"
-    },
-    {
-  id: "joplin",
-  name: "Joplin",
-  description: "Take notes and organize to-do lists.",
-  about: "Joplin is an open-source note-taking and task-management application.",
-  repository: "https://github.com/laurent22/joplin",
-  license: "MIT"
-    },
-    {
-  id: "home-assistant",
-  name: "Home Assistant",
-  description: "Automate and control smart-home devices.",
-  about: "Home Assistant is an open-source home automation platform that helps connect and control smart devices.",
-  repository: "https://github.com/home-assistant/core",
-  license: "Apache-2.0"
-    },
-    {
-  id: "element",
-  name: "Element",
-  description: "Chat and collaborate with others.",
-  about: "Element is a messaging and collaboration app built on the Matrix network.",
-  repository: "https://github.com/element-hq/element",
-  license: "AGPL-3.0"
-  },
-  {
-  id: "7-zip",
-  name: "7-Zip",
-  description: "Compress and extract files.",
-  about: "7-Zip is a file archiver that supports many compression formats.",
-  repository: "https://github.com/ip7z/7zip",
-  license: "LGPL-2.1"
-    },
-    {
-  id: "openttd",
-  name: "OpenTTD",
-  description: "Build and manage a transport network.",
-  about: "OpenTTD is an open-source simulation game about building transport systems and managing a company.",
-  repository: "https://github.com/OpenTTD/OpenTTD",
-  license: "GPL-2.0"
-},
-{
-  id: "godot-jolt",
-  name: "Godot Jolt",
-  description: "A physics engine extension for Godot.",
-  about: "Godot Jolt integrates the Jolt Physics engine with the Godot game engine.",
-  repository: "https://github.com/godot-jolt/godot-jolt",
-  license: "MIT"
-  }
+      },
+      {
+        id: "thunderbird",
+        name: "Thunderbird",
+        description: "Email, calendar, and contacts.",
+        about: "Thunderbird is a free, open-source application for managing email, calendars, contacts, and more.",
+        repository: "https://github.com/thunderbird/thunderbird",
+        license: "MPL-2.0"
+      },
+      {
+        id: "handbrake",
+        name: "HandBrake",
+        description: "Convert video files between formats.",
+        about: "HandBrake is an open-source video transcoder that helps convert video files into different formats.",
+        repository: "https://github.com/HandBrake/HandBrake",
+        license: "GPL-2.0"
+      },
+      {
+        id: "keepassxc",
+        name: "KeePassXC",
+        description: "Store passwords in an encrypted vault.",
+        about: "KeePassXC is a password manager that stores your passwords in an encrypted database.",
+        repository: "https://github.com/keepassxreboot/keepassxc",
+        license: "GPL-2.0"
+      },
+      {
+        id: "syncthing",
+        name: "Syncthing",
+        description: "Sync files between your own devices.",
+        about: "Syncthing synchronizes files between devices without relying on a central cloud service.",
+        repository: "https://github.com/syncthing/syncthing",
+        license: "MPL-2.0"
+      },
+      {
+        id: "joplin",
+        name: "Joplin",
+        description: "Take notes and organize to-do lists.",
+        about: "Joplin is an open-source note-taking and task-management application.",
+        repository: "https://github.com/laurent22/joplin",
+        license: "MIT"
+      },
+      {
+        id: "home-assistant",
+        name: "Home Assistant",
+        description: "Automate and control smart-home devices.",
+        about: "Home Assistant is an open-source home automation platform that helps connect and control smart devices.",
+        repository: "https://github.com/home-assistant/core",
+        license: "Apache-2.0"
+      },
+      {
+        id: "element",
+        name: "Element",
+        description: "Chat and collaborate with others.",
+        about: "Element is a messaging and collaboration app built on the Matrix network.",
+        repository: "https://github.com/element-hq/element",
+        license: "AGPL-3.0"
+      },
+      {
+        id: "7-zip",
+        name: "7-Zip",
+        description: "Compress and extract files.",
+        about: "7-Zip is a file archiver that supports many compression formats.",
+        repository: "https://github.com/ip7z/7zip",
+        license: "LGPL-2.1"
+      },
+      {
+        id: "openttd",
+        name: "OpenTTD",
+        description: "Build and manage a transport network.",
+        about: "OpenTTD is an open-source simulation game about building transport systems and managing a company.",
+        repository: "https://github.com/OpenTTD/OpenTTD",
+        license: "GPL-2.0"
+      },
+      {
+        id: "godot-jolt",
+        name: "Godot Jolt",
+        description: "A physics engine extension for Godot.",
+        about: "Godot Jolt integrates the Jolt Physics engine with the Godot game engine.",
+        repository: "https://github.com/godot-jolt/godot-jolt",
+        license: "MIT"
+      }
     ];
 
     const home = document.getElementById("home");
@@ -566,12 +571,13 @@
     const list = document.getElementById("project-list");
     const search = document.getElementById("search");
     const empty = document.getElementById("empty");
+    const copyButton = document.getElementById("copy");
+    const copyStatus = document.getElementById("copy-status");
 
     function renderProjects() {
       const query = search.value.toLowerCase().trim();
-
       const filtered = projects.filter(project =>
-        `${project.name} ${project.description} ${project.about}`
+        `${project.name} ${project.description} ${project.about} ${project.license}`
           .toLowerCase()
           .includes(query)
       );
@@ -602,7 +608,7 @@
         list.appendChild(link);
       });
 
-      empty.style.display = filtered.length ? "none" : "block";
+      empty.hidden = filtered.length !== 0;
     }
 
     function showProject(project) {
@@ -612,11 +618,10 @@
 
       const repository = document.getElementById("detail-repository");
       repository.href = project.repository;
-
-      document.getElementById("detail-command").textContent =
-        "git clone " + project.repository;
-
+      document.getElementById("detail-command").textContent = "git clone " + project.repository;
       document.getElementById("detail-license").textContent = project.license;
+      copyStatus.hidden = true;
+      copyButton.textContent = "Copy";
 
       home.hidden = true;
       details.hidden = false;
@@ -626,15 +631,20 @@
 
     function route() {
       const path = window.location.hash;
-
       home.hidden = true;
       details.hidden = true;
       notFound.hidden = true;
 
       if (path.startsWith("#/project/")) {
-        const id = decodeURIComponent(path.slice("#/project/".length));
-        const project = projects.find(item => item.id === id);
+        let id;
+        try {
+          id = decodeURIComponent(path.slice("#/project/".length));
+        } catch {
+          notFound.hidden = false;
+          return;
+        }
 
+        const project = projects.find(item => item.id === id);
         if (project) {
           showProject(project);
         } else {
@@ -650,50 +660,55 @@
     search.addEventListener("input", renderProjects);
     window.addEventListener("hashchange", route);
 
-    document.getElementById("copy").addEventListener("click", async () => {
+    copyButton.addEventListener("click", async () => {
       const command = document.getElementById("detail-command").textContent;
-      const button = document.getElementById("copy");
 
       try {
+        if (!navigator.clipboard || !window.isSecureContext) {
+          throw new Error("Clipboard API unavailable");
+        }
         await navigator.clipboard.writeText(command);
-        button.textContent = "Copied";
-        setTimeout(() => button.textContent = "Copy", 1500);
+        copyButton.textContent = "Copied";
+        copyStatus.textContent = "Clone command copied to clipboard.";
       } catch {
-        button.textContent = "Copy manually";
+        copyButton.textContent = "Copy manually";
+        copyStatus.textContent = "Clipboard unavailable. Select and copy the command above.";
       }
+      copyStatus.hidden = false;
     });
-
-    // Theme button: remembers the visitor's choice in this browser.
 
     const themeButton = document.getElementById("theme-toggle");
 
-    function setTheme(theme) {
-      document.documentElement.dataset.theme = theme;
-      themeButton.textContent = theme === "dark" ? "☼" : "☾";
+    function setTheme(theme, save = true) {
+      const safeTheme = theme === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = safeTheme;
+      themeButton.textContent = safeTheme === "dark" ? "☼" : "☾";
       themeButton.setAttribute(
         "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        safeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"
       );
-      themeButton.title =
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      themeButton.title = safeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
-      try {
-        localStorage.setItem("opensource-theme", theme);
-      } catch {
-        // Theme still works if browser storage is unavailable.
+      if (save) {
+        try {
+          localStorage.setItem("opensource-theme", safeTheme);
+        } catch {
+          // Theme still works if browser storage is unavailable.
+        }
       }
     }
 
     let savedTheme = "light";
-
     try {
-      savedTheme = localStorage.getItem("opensource-theme") || "light";
+      const storedTheme = localStorage.getItem("opensource-theme");
+      if (storedTheme === "light" || storedTheme === "dark") {
+        savedTheme = storedTheme;
+      }
     } catch {
-      // Use light theme if browser storage is unavailable.
+      // Use the light theme if browser storage is unavailable.
     }
 
-    setTheme(savedTheme);
-
+    setTheme(savedTheme, false);
     themeButton.addEventListener("click", () => {
       const currentTheme = document.documentElement.dataset.theme;
       setTheme(currentTheme === "dark" ? "light" : "dark");
