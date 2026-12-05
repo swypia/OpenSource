@@ -1,4 +1,4 @@
-#OpenSource
+OpenSource
 
 
 OpenSource is a platform for discovering open-source software from around the world.
