@@ -1,20 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenSource | Discover Open Source</title>
-  <meta name="description" content="Discover useful open-source projects and explore software made by developers around the world.">
+
+  <title>OpenSource</title>
+  <meta name="description" content="Discover and explore open-source projects.">
 
   <style>
     :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --text: #242c28;
-      --muted: #747d76;
-      --green: #377c58;
-      --light-green: #e7f2e9;
-      --border: #e5e9e3;
+      --background: #ffffff;
+      --text: #202020;
+      --muted: #777777;
+      --border: #e5e5e5;
+      --link: #555555;
     }
 
     * {
@@ -23,9 +23,11 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background: var(--background);
       color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
     }
 
     a {
@@ -33,248 +35,196 @@
       text-decoration: none;
     }
 
-    button, input {
-      font: inherit;
+    a:hover {
+      text-decoration: underline;
     }
 
     header {
+      max-width: 760px;
+      margin: auto;
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px 7%;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
     }
 
     .logo {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--green);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
     }
 
-    .github-link {
+    .header-link {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     main {
-      max-width: 1100px;
+      max-width: 760px;
       margin: auto;
-      padding: 65px 24px;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 7px 13px;
-      border-radius: 30px;
-      background: var(--light-green);
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 600;
+      padding: 55px 24px 80px;
     }
 
     h1 {
-      font-size: clamp(36px, 6vw, 58px);
-      line-height: 1.1;
-      letter-spacing: -2px;
-      margin: 20px 0;
+      font-size: 32px;
+      line-height: 1.3;
+      letter-spacing: -1px;
+      margin: 0 0 12px;
     }
 
-    h1 span {
-      color: var(--green);
-    }
-
-    .hero p {
-      max-width: 520px;
-      margin: 0 auto 28px;
+    .intro {
       color: var(--muted);
-      line-height: 1.7;
+      margin-bottom: 35px;
     }
 
     .search {
-      display: block;
       width: 100%;
-      max-width: 560px;
-      margin: auto;
-      padding: 16px 20px;
+      padding: 14px 15px;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 5px;
+      outline: none;
+      font-size: 15px;
       background: white;
-      outline-color: var(--green);
+      color: var(--text);
+      margin-bottom: 35px;
     }
 
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 30px 0 45px;
+    .search:focus {
+      border-color: #888888;
     }
 
-    .category {
-      border: 1px solid var(--border);
-      background: white;
-      padding: 9px 17px;
-      border-radius: 30px;
-      cursor: pointer;
+    .section-title {
+      font-size: 13px;
       color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 12px;
     }
 
-    .category.active,
-    .category:hover {
-      background: var(--green);
-      border-color: var(--green);
-      color: white;
+    .project-list {
+      border-top: 1px solid var(--border);
     }
 
-    .section-heading {
+    .project {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .section-heading h2 {
-      font-size: 23px;
-      margin: 0;
-    }
-
-    #result-count {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 20px;
+      padding: 19px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 23px;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
+    .project-name {
+      font-weight: 600;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px #263a2b0d;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .project-icon {
-      width: 43px;
-      height: 43px;
-      border-radius: 12px;
-      background: var(--light-green);
-      display: grid;
-      place-items: center;
-      font-size: 23px;
-    }
-
-    .badge {
-      font-size: 12px;
-      color: var(--green);
-      background: var(--light-green);
-      padding: 5px 10px;
-      border-radius: 20px;
-    }
-
-    .card h3 {
-      margin: 20px 0 8px;
-      font-size: 20px;
-    }
-
-    .description {
+    .project-description {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-      min-height: 66px;
+      font-size: 13px;
+      margin-top: 3px;
     }
 
-    .language {
-      font-size: 12px;
+    .arrow {
+      color: #999999;
+      font-size: 18px;
+    }
+
+    .empty {
+      padding: 25px 0;
       color: var(--muted);
-      margin: 10px 0 20px;
+      display: none;
     }
 
-    .clone-label {
-      font-size: 12px;
+    .back {
+      display: inline-block;
       color: var(--muted);
-      margin-bottom: 7px;
+      font-size: 13px;
+      margin-bottom: 30px;
     }
 
-    .clone-box {
+    .detail-description {
+      color: var(--muted);
+      margin-bottom: 35px;
+    }
+
+    .detail-section {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .detail-section h2 {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .detail-section p {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .repo-link {
+      color: var(--link);
+      text-decoration: underline;
+    }
+
+    .command {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: #f4f6f3;
+      gap: 10px;
+      padding: 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      margin-top: auto;
+      border-radius: 5px;
+      background: #fafafa;
     }
 
-    .clone-command {
-      font-family: monospace;
-      font-size: 11px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .command code {
+      font-size: 12px;
+      overflow-wrap: anywhere;
       flex: 1;
     }
 
     .copy {
       border: 0;
       background: transparent;
+      color: var(--link);
       cursor: pointer;
-      color: var(--green);
-      font-weight: 700;
+      font-size: 13px;
+      text-decoration: underline;
     }
 
-    .repo-link {
-      display: block;
-      text-align: center;
-      background: var(--green);
-      color: white;
-      padding: 11px;
-      border-radius: 8px;
-      margin-top: 12px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 50px 0;
+    .notice {
       color: var(--muted);
-      display: none;
+      font-size: 13px;
+      margin-top: 12px;
     }
 
     footer {
+      max-width: 760px;
+      margin: auto;
       border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 30px 20px;
+      padding: 22px 24px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
     }
 
-    footer a {
-      color: var(--green);
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding-top: 40px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .project {
+        gap: 10px;
+      }
     }
   </style>
 </head>
@@ -282,201 +232,289 @@
 <body>
 
   <header>
-    <a class="logo" href="#">🌱 OpenBloom</a>
-    <a class="github-link" href="https://github.com" target="_blank" rel="noopener">
-      Explore GitHub ↗
+    <a class="logo" href="#/">OpenSource</a>
+
+    <a
+      class="header-link"
+      href="https://github.com/swypia/opensource"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub ↗
     </a>
   </header>
 
   <main>
-    <section class="hero">
-      <span class="tag">A little garden of open source</span>
 
-      <h1>Find your next<br><span>favorite project.</span></h1>
+    <!-- Homepage -->
 
-      <p>
-        Discover amazing open-source software made by developers
-        around the world. Explore, learn, and grow together.
+    <section id="home">
+      <h1>Discover open source.</h1>
+
+      <p class="intro">
+        A simple directory of useful open-source projects.
+        Find something interesting and explore it.
       </p>
 
       <input
         id="search"
         class="search"
         type="search"
-        placeholder="Search projects, tools, or categories..."
+        placeholder="Search here..."
         aria-label="Search projects"
       >
+
+      <p class="section-title">Projects</p>
+
+      <div id="project-list" class="project-list"></div>
+
+      <p id="empty" class="empty">
+        No projects found.
+      </p>
     </section>
 
-    <nav class="categories" aria-label="Project categories">
-      <button class="category active" data-category="All">All Projects</button>
-      <button class="category" data-category="Android">Android</button>
-      <button class="category" data-category="Linux">Linux</button>
-      <button class="category" data-category="Games">Games</button>
-      <button class="category" data-category="Development">Development</button>
-    </nav>
+    <!-- Project details -->
 
-    <section>
-      <div class="section-heading">
-        <h2>Explore projects</h2>
-        <span id="result-count"></span>
+    <section id="details" hidden>
+      <a class="back" href="#/">← All projects</a>
+
+      <h1 id="detail-name"></h1>
+
+      <p id="detail-description" class="detail-description"></p>
+
+      <div class="detail-section">
+        <h2>About</h2>
+        <p id="detail-about"></p>
       </div>
 
-      <div id="projects" class="grid"></div>
+      <div class="detail-section">
+        <h2>Repository</h2>
+        <p>
+          <a
+            id="detail-repository"
+            class="repo-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View original repository ↗
+          </a>
+        </p>
+      </div>
 
-      <div id="empty" class="empty">
-        <h3>No projects found 🌿</h3>
-        <p>Try another search or choose a different category.</p>
+      <div class="detail-section">
+        <h2>Clone this project</h2>
+
+        <div class="command">
+          <code id="detail-command"></code>
+          <button id="copy" class="copy">Copy</button>
+        </div>
+
+        <p class="notice">
+          Requires Git to be installed on your device.
+        </p>
+      </div>
+
+      <div class="detail-section">
+        <h2>License</h2>
+        <p id="detail-license"></p>
       </div>
     </section>
+
+    <section id="not-found" hidden>
+      <h1>Project not found.</h1>
+      <p class="intro">This project may have been removed.</p>
+      <a class="back" href="#/">← Return home</a>
+    </section>
+
   </main>
+  
+    // Footer
+  
+<footer>
+  OpenSource <span class="byline">by <a href="https://github.com/swypia">swypia</a></span>
+</footer>
 
-  <footer>
-    Made with care by <a href="#">OpenBloom</a> ·
-    Open source belongs to everyone.
-  </footer>
+<style>
+  footer .byline {
+    color: #999;
+    font-size: 12px;
+    margin-left: 5px;
+  }
+
+  footer .byline a {
+    color: #555;
+    font-style: italic;
+    text-decoration: none;
+  }
+
+  footer .byline a:hover {
+    text-decoration: underline;
+  }
+</style>
+  
 
   <script>
+    // Add your projects here.
+    // Each project needs a unique id.
+
     const projects = [
       {
+        id: "termux",
         name: "Termux",
-        category: "Android",
-        language: "Kotlin · Java",
-        icon: "📱",
         description: "A terminal emulator and Linux environment for Android.",
-        repository: "https://github.com/termux/termux-app"
+        about: "Termux provides a command-line environment on Android. It lets users run Linux tools and work with programming languages directly on their devices.",
+        repository: "https://github.com/termux/termux-app",
+        license: "GPL-3.0"
       },
+
       {
-        name: "Neovim",
-        category: "Development",
-        language: "Lua · Vim Script",
-        icon: "⌨️",
-        description: "A powerful, extensible text editor for developers.",
-        repository: "https://github.com/neovim/neovim"
-      },
-      {
+        id: "godot",
         name: "Godot Engine",
-        category: "Games",
-        language: "C++ · GDScript",
-        icon: "🎮",
-        description: "A free and open-source engine for making 2D and 3D games.",
-        repository: "https://github.com/godotengine/godot"
+        description: "A free and open-source engine for making games.",
+        about: "Godot is a game engine for creating 2D and 3D games. It includes tools for designing scenes, writing game logic, and building games for different platforms.",
+        repository: "https://github.com/godotengine/godot",
+        license: "MIT"
       },
+
       {
-        name: "Krita",
-        category: "Development",
-        language: "C++",
-        icon: "🎨",
-        description: "A free digital painting application for artists and illustrators.",
-        repository: "https://github.com/KDE/krita"
-      },
-      {
-        name: "F-Droid",
-        category: "Android",
-        language: "Python · Kotlin",
-        icon: "🤖",
-        description: "A community-maintained catalog of free and open-source Android apps.",
-        repository: "https://github.com/f-droid/fdroidclient"
-      },
-      {
-        name: "Linux",
-        category: "Linux",
-        language: "C",
-        icon: "🐧",
-        description: "The Linux kernel, the foundation of many operating systems.",
-        repository: "https://github.com/torvalds/linux"
+        id: "neovim",
+        name: "Neovim",
+        description: "An extensible text editor for developers.",
+        about: "Neovim is a modernized version of Vim. It supports extensive customization and provides tools for editing code and working with text.",
+        repository: "https://github.com/neovim/neovim",
+        license: "Apache-2.0"
       }
     ];
 
-    const projectsContainer = document.getElementById("projects");
-    const searchInput = document.getElementById("search");
-    const emptyMessage = document.getElementById("empty");
-    const resultCount = document.getElementById("result-count");
+    const home = document.getElementById("home");
+    const details = document.getElementById("details");
+    const notFound = document.getElementById("not-found");
 
-    let activeCategory = "All";
+    const list = document.getElementById("project-list");
+    const search = document.getElementById("search");
+    const empty = document.getElementById("empty");
+
+    // Create a project list on the homepage.
 
     function renderProjects() {
-      const query = searchInput.value.toLowerCase().trim();
+      const query = search.value.toLowerCase().trim();
 
       const filtered = projects.filter(project => {
-        const matchesCategory =
-          activeCategory === "All" ||
-          project.category === activeCategory;
-
-        const matchesSearch =
-          `${project.name} ${project.description} ${project.category} ${project.language}`
-            .toLowerCase()
-            .includes(query);
-
-        return matchesCategory && matchesSearch;
+        return (
+          project.name.toLowerCase().includes(query) ||
+          project.description.toLowerCase().includes(query)
+        );
       });
 
-      projectsContainer.innerHTML = "";
+      list.replaceChildren();
 
       filtered.forEach(project => {
-        const cloneCommand = `git clone ${project.repository}`;
+        const link = document.createElement("a");
+        link.className = "project";
+        link.href = "#/project/" + project.id;
 
-        const card = document.createElement("article");
-        card.className = "card";
+        const info = document.createElement("div");
 
-        card.innerHTML = `
-          <div class="card-top">
-            <div class="project-icon">${project.icon}</div>
-            <span class="badge">${project.category}</span>
-          </div>
+        const name = document.createElement("div");
+        name.className = "project-name";
+        name.textContent = project.name;
 
-          <h3>${project.name}</h3>
-          <p class="description">${project.description}</p>
-          <p class="language">${project.language}</p>
+        const description = document.createElement("div");
+        description.className = "project-description";
+        description.textContent = project.description;
 
-          <span class="clone-label">Clone repository</span>
+        const arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.textContent = "→";
 
-          <div class="clone-box">
-            <code class="clone-command"></code>
-            <button class="copy" aria-label="Copy Git command">Copy</button>
-          </div>
-
-          <a class="repo-link" href="${project.repository}"
-             target="_blank" rel="noopener">
-            View original repository ↗
-          </a>
-        `;
-
-        card.querySelector(".clone-command").textContent = cloneCommand;
-
-        card.querySelector(".copy").addEventListener("click", async event => {
-          const button = event.currentTarget;
-
-          try {
-            await navigator.clipboard.writeText(cloneCommand);
-            button.textContent = "Copied!";
-            setTimeout(() => button.textContent = "Copy", 1500);
-          } catch {
-            button.textContent = "Copy unavailable";
-          }
-        });
-
-        projectsContainer.appendChild(card);
+        info.append(name, description);
+        link.append(info, arrow);
+        list.appendChild(link);
       });
 
-      resultCount.textContent = `${filtered.length} projects`;
-      emptyMessage.style.display = filtered.length ? "none" : "block";
+      empty.style.display = filtered.length ? "none" : "block";
     }
 
-    searchInput.addEventListener("input", renderProjects);
+    // Display a project's individual page.
 
-    document.querySelectorAll(".category").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelector(".category.active").classList.remove("active");
-        button.classList.add("active");
+    function showProject(project) {
+      document.getElementById("detail-name").textContent = project.name;
+      document.getElementById("detail-description").textContent =
+        project.description;
 
-        activeCategory = button.dataset.category;
-        renderProjects();
-      });
+      document.getElementById("detail-about").textContent = project.about;
+
+      const repository = document.getElementById("detail-repository");
+      repository.href = project.repository;
+
+      document.getElementById("detail-command").textContent =
+        "git clone " + project.repository;
+
+      document.getElementById("detail-license").textContent =
+        project.license;
+
+      home.hidden = true;
+      details.hidden = false;
+      notFound.hidden = true;
+
+      window.scrollTo(0, 0);
+    }
+
+    // Read the current URL and decide which page to show.
+
+    function route() {
+      const path = window.location.hash;
+
+      home.hidden = true;
+      details.hidden = true;
+      notFound.hidden = true;
+
+      if (path.startsWith("#/project/")) {
+        const id = path.slice("#/project/".length);
+
+        const project = projects.find(item => item.id === id);
+
+        if (project) {
+          showProject(project);
+        } else {
+          notFound.hidden = false;
+        }
+
+        return;
+      }
+
+      home.hidden = false;
+      renderProjects();
+    }
+
+    // Search projects as the visitor types.
+
+    search.addEventListener("input", renderProjects);
+
+    // Copy the Git command.
+
+    document.getElementById("copy").addEventListener("click", async () => {
+      const command = document.getElementById("detail-command").textContent;
+      const button = document.getElementById("copy");
+
+      try {
+        await navigator.clipboard.writeText(command);
+        button.textContent = "Copied";
+
+        setTimeout(() => {
+          button.textContent = "Copy";
+        }, 1500);
+      } catch {
+        button.textContent = "Copy manually";
+      }
     });
 
-    renderProjects();
+    // Handle page navigation.
+
+    window.addEventListener("hashchange", route);
+
+    route();
   </script>
 
 </body>
-</html>
+  </html>
